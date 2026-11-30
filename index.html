@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Handmade Haven — Little Things, Lovingly Handmade</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/flower-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- A. ANNOUNCEMENT BAR -->
+  <div class="announcement-bar" role="region" aria-label="Store announcement">
+    <span class="sparkle-icon" aria-hidden="true">✿</span>
+    <p>A little love in every handmade creation ♡ — Free delivery on orders above ₹999</p>
+    <span class="sparkle-icon" aria-hidden="true">✿</span>
+  </div>
+
+  <!-- B. NAVIGATION BAR -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="Handmade Haven Home">
+        <img src="assets/icons/flower-mark.svg" alt="" class="logo-emblem" width="34" height="34" />
+        <div class="logo-text-wrap">
+          <span class="logo-title">Handmade Haven</span>
+          <span class="logo-sub">Atelier &amp; Gift Boutique</span>
+        </div>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="desktop-nav" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#shop-all" class="nav-link">Shop</a>
+        <a href="#categories" class="nav-link">Categories</a>
+        <a href="#our-story" class="nav-link">About Us</a>
+        <a href="#footer-contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Action Controls -->
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="navSearchBtn" aria-label="Search crafts" title="Search">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openWishlistBtn" aria-label="Open wishlist"
+          title="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="count-pill" id="wishlistCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn badge-btn" id="openCartBtn" aria-label="Open shopping bag"
+          title="Shopping Bag">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="count-pill cart-pill" id="cartCount">0</span>
+        </button>
+
+        <!-- Auth / Member Account Button -->
+        <div class="auth-nav-slot" id="authNavSlot">
+          <button type="button" class="btn-auth-trigger" id="openAuthModalBtn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+            <span id="authBtnLabel">Login / Join</span>
+          </button>
+        </div>
+
+        <!-- Mobile Hamburger Trigger -->
+        <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Quick Search Dropbar -->
+    <div class="search-dropbar" id="searchDropbar" aria-hidden="true">
+      <div class="container search-dropbar-inner">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="search" id="quickSearchInput"
+          placeholder="Search crochet bouquets, pearl earrings, scented candles..." autocomplete="off" />
+        <button type="button" class="text-link-btn" id="closeQuickSearchBtn">Close</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="drawer-backdrop" id="mobileNavBackdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Menu">
+    <div class="mobile-nav-header">
+      <div class="brand-logo">
+        <img src="assets/icons/flower-mark.svg" alt="" width="28" height="28" />
+        <span class="logo-title">Handmade Haven</span>
+      </div>
+      <button type="button" class="close-circle-btn" id="closeMobileNavBtn" aria-label="Close mobile menu">✕</button>
+    </div>
+
+    <!-- Mobile User Profile Card -->
+    <div class="mobile-auth-card" id="mobileAuthCard"></div>
+
+    <nav class="mobile-nav-links">
+      <a href="#home" class="mobile-link">Home</a>
+      <a href="#shop-all" class="mobile-link">Shop All Crafts</a>
+      <a href="#categories" class="mobile-link">Curated Categories</a>
+      <a href="#our-story" class="mobile-link">Our Story</a>
+      <a href="#footer-contact" class="mobile-link">Contact Boutique</a>
+    </nav>
+
+    <div class="mobile-nav-cats">
+      <p class="mobile-sub-label">Browse Collections</p>
+      <div class="mobile-cat-chips" id="mobileCatChips"></div>
+    </div>
+  </aside>
+
+  <main id="home">
+    <!-- C. HERO SECTION -->
+    <section class="hero-section">
+      <div class="floating-petal petal-1" aria-hidden="true">❀</div>
+      <div class="floating-petal petal-2" aria-hidden="true">♡</div>
+      <div class="floating-petal petal-3" aria-hidden="true">✦</div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal-up">
+          <span class="eyebrow-pill">Small-Batch Indian Artisans • Est. 2024</span>
+          <h1 class="hero-title">Made with Love, <em>Crafted for You.</em></h1>
+          <p class="hero-desc">
+            Discover slow-made crochet florals, dainty botanical jewellery, hand-poured soy candles, and keepsake gift
+            boxes created with patience and soul.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#shop-all" class="btn btn-primary">Explore Collection</a>
+            <a href="#our-story" class="btn btn-secondary">Discover Our Story</a>
+          </div>
+          <div class="hero-trust-strip">
+            <div class="trust-stat">
+              <strong>100%</strong>
+              <span>Handcrafted Pieces</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+              <strong>4.9 ★</strong>
+              <span>2,400+ Happy Gifters</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-stat">
+              <strong>Gift-Ready</strong>
+              <span>Ribbon &amp; Note Included</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side Collage -->
+        <div class="hero-collage reveal-up">
+          <div class="collage-card collage-main">
+            <img src="assets/images/crochet-tulip-bouquet.jpg"
+              alt="Handcrafted pastel crochet flowers and woven gift basket"
+              onerror="this.src='assets/images/fallback-craft.svg'" />
+            <div class="collage-float-tag">
+              <span class="tag-dot"></span>
+              <span>Pastel Tulip Bouquet • ₹749</span>
+            </div>
+          </div>
+          <div class="collage-card collage-top">
+            <img src="assets/images/pearl-daisy-earrings.jpg" alt="Dainty pearl and floral handmade jewellery"
+              onerror="this.src='assets/images/fallback-craft.svg'" />
+          </div>
+          <div class="collage-card collage-bottom">
+            <img src="assets/images/custom-name-gift-box.jpg" alt="Ribbon wrapped personalized gift box"
+              onerror="this.src='assets/images/fallback-craft.svg'" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D. FEATURED CATEGORIES -->
+    <section class="section-pad" id="categories">
+      <div class="container">
+        <div class="section-heading-center reveal-up">
+          <span class="section-kicker">Curated Collections</span>
+          <h2>Explore by Craft</h2>
+          <p>Tap any category to filter our handmade studio catalogue below.</p>
+        </div>
+
+        <div class="categories-grid" id="categoriesGrid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- E. FEATURED PRODUCTS -->
+    <section class="section-pad section-soft-cream" id="featured">
+      <div class="container">
+        <div class="section-header-flex reveal-up">
+          <div>
+            <span class="section-kicker">Atelier Favorites</span>
+            <h2>Featured Creations</h2>
+          </div>
+          <a href="#shop-all" class="btn btn-outline-sm">View All 25 Creations →</a>
+        </div>
+
+        <div class="products-grid" id="featuredProductsGrid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- F. SHOP ALL PRODUCTS -->
+    <section class="section-pad" id="shop-all">
+      <div class="container">
+        <div class="section-heading-center reveal-up">
+          <span class="section-kicker">Complete Studio Catalogue</span>
+          <h2>Shop All Handmade Goods</h2>
+          <p>Every piece is made to order in small batches with sustainable yarns, natural wax, and archival paper.</p>
+        </div>
+
+        <!-- Filter, Search & Sort Bar -->
+        <div class="shop-toolbar reveal-up">
+          <div class="category-pills-scroll" id="categoryFilterBar" role="tablist"
+            aria-label="Filter products by category">
+            <!-- Category filter buttons rendered dynamically -->
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-field-wrap">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8" />
+                <path d="m21 21-4.3-4.3" />
+              </svg>
+              <input type="search" id="catalogSearchInput" placeholder="Search by name or craft..."
+                aria-label="Search products" />
+            </div>
+
+            <select id="sortSelect" class="sort-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="newest">Sort: Newest Arrivals</option>
+              <option value="popularity">Sort: Most Popular</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta-bar">
+          <p id="productCountText">Showing 25 handmade treasures</p>
+          <button type="button" class="clear-filters-btn hidden" id="clearFiltersBtn">✕ Reset Filters</button>
+        </div>
+
+        <!-- All Products Grid -->
+        <div class="products-grid" id="allProductsGrid">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div class="empty-search-state hidden" id="emptySearchState">
+          <div class="empty-icon">🌷</div>
+          <h3>No matching handmade pieces found</h3>
+          <p>Try adjusting your search keywords or explore all our craft categories.</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Show All Creations</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- G. OUR STORY SECTION -->
+    <section class="section-pad story-section" id="our-story">
+      <div class="container story-grid">
+        <div class="story-media reveal-up">
+          <div class="story-img-frame">
+            <img src="assets/images/personalized-memory-scrapbook.jpg"
+              alt="Artisan hands crafting floral keepsakes in a warm sunlit studio"
+              onerror="this.src='assets/images/fallback-craft.svg'" />
+          </div>
+          <div class="story-quote-card">
+            <p>“Mass-produced items fill shelves; handmade pieces fill homes with warmth.”</p>
+            <span>— Meera &amp; Aarav, Founders</span>
+          </div>
+        </div>
+
+        <div class="story-content reveal-up">
+          <span class="section-kicker">Our Philosophy</span>
+          <h2>More Than Just Crafts, They're Little Pieces of Love.</h2>
+          <p>
+            Handmade Haven began on a sunlit studio table with three skeins of pastel cotton yarn, pressed wildflowers,
+            and a simple belief: gifting should feel deeply personal again.
+          </p>
+          <p>
+            Every crochet petal is stitched by hand, every soy candle is poured in small batches, and every scrapbook is
+            bound to hold memories that outlast trends. When you choose handmade, you support independent Indian women
+            artisans and slow, mindful artistry.
+          </p>
+          <div class="story-badges">
+            <span class="pastel-chip chip-pink">✿ Slow-Made in India</span>
+            <span class="pastel-chip chip-sage">❀ Eco-Conscious Packaging</span>
+            <span class="pastel-chip chip-lavender">♡ Custom Gift Notes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- H. WHY CHOOSE US -->
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-heading-center reveal-up">
+          <span class="section-kicker">The Haven Promise</span>
+          <h2>Why Choose Handmade Haven</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card card-blush reveal-up">
+            <div class="benefit-icon">♡</div>
+            <h3>Made with Love</h3>
+            <p>Each creation is crafted slowly by skilled hands—never rushed on an assembly line.</p>
+          </article>
+          <article class="benefit-card card-lavender reveal-up">
+            <div class="benefit-icon">✿</div>
+            <h3>Unique Handmade Designs</h3>
+            <p>Subtle artisanal variations ensure your piece is genuinely one-of-a-kind.</p>
+          </article>
+          <article class="benefit-card card-peach reveal-up">
+            <div class="benefit-icon">🎁</div>
+            <h3>Thoughtful Gifting</h3>
+            <p>Includes a complimentary calligraphy gift tag with your custom message.</p>
+          </article>
+          <article class="benefit-card card-sage reveal-up">
+            <div class="benefit-icon">🌿</div>
+            <h3>Carefully Packed Orders</h3>
+            <p>Wrapped in honeycomb kraft paper, dried petals, and pastel satin ribbon.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- I. CUSTOMER TESTIMONIALS -->
+    <section class="section-pad section-soft-cream">
+      <div class="container">
+        <div class="section-heading-center reveal-up">
+          <span class="section-kicker">Love Notes</span>
+          <h2>Words from Our Community</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal-up">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote-text">“Ordered the Pastel Crochet Tulip Bouquet for my sister’s graduation. Unlike real
+              flowers, it still sits on her desk looking fresh six months later!”</p>
+            <div class="reviewer">
+              <span class="avatar-circle av-pink">AK</span>
+              <div>
+                <strong>Ananya Kapoor</strong>
+                <span>Bengaluru • Verified Buyer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal-up">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote-text">“The packaging felt like opening a present from a dear friend. The Pearl Daisy
+              Earrings are feather-light and I get compliments every time I wear them.”</p>
+            <div class="reviewer">
+              <span class="avatar-circle av-lavender">RS</span>
+              <div>
+                <strong>Rhea Sharma</strong>
+                <span>Mumbai • Verified Buyer</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal-up">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <p class="quote-text">“Customized a Memory Scrapbook and Scented Candle for our anniversary. The attention
+              to detail on the pressed flower cover is unmatched.”</p>
+            <div class="reviewer">
+              <span class="avatar-circle av-sage">DN</span>
+              <div>
+                <strong>Devika Nair</strong>
+                <span>Pune • Verified Buyer</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- J. NEWSLETTER SECTION -->
+    <section class="section-pad newsletter-section">
+      <div class="container">
+        <div class="newsletter-box reveal-up">
+          <span class="section-kicker">Studio Letters</span>
+          <h2>A Little Inspiration in Your Inbox.</h2>
+          <p>Join 6,000+ craft lovers for seasonal studio drops, gifting guides, and an instant 15% welcome code
+            (<strong>WELCOME15</strong>).</p>
+          <form class="newsletter-form" id="newsletterForm" novalidate>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address..." required
+              aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Subscribe ♡</button>
+          </form>
+          <p class="newsletter-feedback" id="newsletterFeedback" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- K. FOOTER -->
+  <footer class="site-footer" id="footer-contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <img src="assets/icons/flower-mark.svg" alt="" width="34" height="34" />
+          <div class="logo-text-wrap">
+            <span class="logo-title">Handmade Haven</span>
+            <span class="logo-sub">Little Things, Lovingly Handmade.</span>
+          </div>
+        </a>
+        <p class="footer-about">
+          An independent online craft studio celebrating slow artistry, pastel aesthetics, and heartfelt gifting across
+          India.
+        </p>
+        <div class="social-links">
+          <a href="#footer-contact" aria-label="Instagram" title="Instagram">IG</a>
+          <a href="#footer-contact" aria-label="Pinterest" title="Pinterest">PI</a>
+          <a href="#footer-contact" aria-label="YouTube Studio" title="YouTube">YT</a>
+          <a href="#footer-contact" aria-label="WhatsApp Concierge" title="WhatsApp">WA</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#featured">Featured Creations</a></li>
+          <li><a href="#shop-all">Shop All Products</a></li>
+          <li><a href="#our-story">Our Story</a></li>
+          <li><a href="#newsletterForm">Join Newsletter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Shop Categories</h4>
+        <ul>
+          <li><a href="#shop-all" data-footer-cat="Crochet Creations">Crochet Creations</a></li>
+          <li><a href="#shop-all" data-footer-cat="Handmade Jewellery">Handmade Jewellery</a></li>
+          <li><a href="#shop-all" data-footer-cat="Personalized Gifts">Personalized Gifts</a></li>
+          <li><a href="#shop-all" data-footer-cat="Home Décor">Home Décor</a></li>
+          <li><a href="#shop-all" data-footer-cat="Art & Stationery">Art &amp; Stationery</a></li>
+          <li><a href="#shop-all" data-footer-cat="Keychains & Accessories">Keychains &amp; Accessories</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Studio Contact</h4>
+        <ul class="contact-list">
+          <li>📍 14 Blossom Lane, Indiranagar, Bengaluru</li>
+          <li>✉️ hello@handmadehaven.in</li>
+          <li>📞 +91 98450 21908 (Mon–Sat, 10am–6pm)</li>
+          <li>🎟️ Try Codes: <strong>HAVEN10</strong>, <strong>WELCOME15</strong>, <strong>CRAFT20</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 Handmade Haven Studio. All rights reserved.</p>
+        <p>Crafted with HTML5, CSS3 &amp; Vanilla JavaScript • Demo Boutique Experience</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       AUTH MODAL (LOGIN / SIGN UP / MEMBER PROFILE & LOGOUT)
+  ========================================================= -->
+  <div class="modal-overlay" id="authModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="authModalTitle">
+    <div class="modal-card auth-modal-card">
+      <button type="button" class="close-circle-btn modal-close-top" data-close-modal="authModal"
+        aria-label="Close account modal">✕</button>
+
+      <!-- View 1: Guest Login / Sign Up Forms -->
+      <div id="authGuestView">
+        <div class="auth-header">
+          <img src="assets/icons/flower-mark.svg" alt="" width="40" height="40" />
+          <h2 id="authModalTitle">Welcome to Handmade Haven</h2>
+          <p>Sign in to sync your wishlist, saved address, and member perks.</p>
+        </div>
+
+        <div class="auth-tabs" role="tablist">
+          <button type="button" class="auth-tab active" id="tabLoginBtn" role="tab" aria-selected="true">Member
+            Login</button>
+          <button type="button" class="auth-tab" id="tabSignupBtn" role="tab" aria-selected="false">New Member Sign
+            Up</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          </div>
+          <p class="form-error" id="loginError"></p>
+          <button type="submit" class="btn btn-primary btn-full">Login to Studio ♡</button>
+          <p class="auth-helper-note">New here? Switch to <strong>New Member Sign Up</strong> above to create your
+            account in seconds.</p>
+        </form>
+
+        <!-- Sign Up Form -->
+        <form id="signupForm" class="auth-form hidden" novalidate>
+          <div class="form-group">
+            <label for="signupName">Full Name</label>
+            <input type="text" id="signupName" placeholder="e.g., Kavya Menon" required />
+          </div>
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="kavya@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signupPhone">Phone Number (Optional)</label>
+            <input type="tel" id="signupPhone" placeholder="+91 98765 43210" />
+          </div>
+          <div class="form-group">
+            <label for="signupPassword">Create Password (min. 6 characters)</label>
+            <input type="password" id="signupPassword" placeholder="Choose a password" required />
+          </div>
+          <p class="form-error" id="signupError"></p>
+          <button type="submit" class="btn btn-primary btn-full">Create Member Account ✿</button>
+        </form>
+      </div>
+
+      <!-- View 2: Logged-In Member Profile & Logout -->
+      <div id="authMemberView" class="hidden">
+        <div class="member-profile-box">
+          <div class="member-avatar-lg" id="memberAvatarInitials">KM</div>
+          <span class="eyebrow-pill">Handmade Haven Member</span>
+          <h2 id="memberProfileName">Kavya Menon</h2>
+          <p id="memberProfileEmail" class="muted-text">kavya@example.com</p>
+          <p id="memberJoinedDate" class="member-since-tag">Member since 2026</p>
+
+          <div class="member-stats-row">
+            <div class="m-stat">
+              <strong id="memberWishlistStat">0</strong>
+              <span>Saved Crafts</span>
+            </div>
+            <div class="m-stat">
+              <strong id="memberOrdersStat">0</strong>
+              <span>Orders Placed</span>
+            </div>
+            <div class="m-stat">
+              <strong>CRAFT20</strong>
+              <span>Member Code</span>
+            </div>
+          </div>
+
+          <div class="member-actions">
+            <button type="button" class="btn btn-secondary btn-full" id="memberContinueBtn">Continue Browsing</button>
+            <button type="button" class="btn btn-danger-soft btn-full" id="logoutBtn">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PRODUCT DETAILS MODAL
+  ========================================================= -->
+  <div class="modal-overlay" id="productModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="modalProductName">
+    <div class="modal-card product-modal-card">
+      <button type="button" class="close-circle-btn modal-close-top" data-close-modal="productModal"
+        aria-label="Close product details">✕</button>
+      <div class="product-modal-grid" id="productModalContent">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       WISHLIST DRAWER
+  ========================================================= -->
+  <div class="drawer-backdrop" id="wishlistBackdrop"></div>
+  <aside class="side-drawer" id="wishlistDrawer" aria-label="Wishlist Drawer">
+    <div class="drawer-header">
+      <div>
+        <h3>Your Wishlist ♡</h3>
+        <span class="drawer-sub" id="wishlistDrawerSub">0 saved treasures</span>
+      </div>
+      <button type="button" class="close-circle-btn" id="closeWishlistBtn" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistBody">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       SHOPPING CART SLIDE-OUT DRAWER
+  ========================================================= -->
+  <div class="drawer-backdrop" id="cartBackdrop"></div>
+  <aside class="side-drawer cart-drawer" id="cartDrawer" aria-label="Shopping Bag Drawer">
+    <div class="drawer-header">
+      <div>
+        <h3>Your Shopping Bag</h3>
+        <span class="drawer-sub" id="cartDrawerSub">0 items selected</span>
+      </div>
+      <div class="drawer-header-actions">
+        <button type="button" class="text-link-btn danger-text hidden" id="clearCartBtn">Clear All</button>
+        <button type="button" class="close-circle-btn" id="closeCartBtn" aria-label="Close shopping bag">✕</button>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-footer hidden" id="cartDrawerFooter">
+      <!-- Coupon Box -->
+      <div class="coupon-section">
+        <form id="couponForm" class="coupon-input-row">
+          <input type="text" id="couponInput" placeholder="Coupon code (HAVEN10, WELCOME15, CRAFT20)"
+            aria-label="Discount coupon code" />
+          <button type="button" class="btn btn-secondary btn-sm" id="applyCouponBtn">Apply</button>
+        </form>
+        <div class="active-coupon-tag hidden" id="activeCouponTag">
+          <span id="activeCouponText"></span>
+          <button type="button" id="removeCouponBtn" aria-label="Remove coupon">✕</button>
+        </div>
+        <p class="coupon-msg" id="couponMessage"></p>
+      </div>
+
+      <!-- Price Breakdown -->
+      <div class="cart-totals-box">
+        <div class="total-row">
+          <span>Subtotal</span>
+          <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="total-row discount-row hidden" id="cartDiscountRow">
+          <span>Discount</span>
+          <span id="cartDiscount">-₹0</span>
+        </div>
+        <div class="total-row">
+          <span>Delivery <small>(Free above ₹999)</small></span>
+          <span id="cartDelivery">₹60</span>
+        </div>
+        <div class="total-row grand-total">
+          <span>Final Total</span>
+          <span id="cartFinalTotal">₹0</span>
+        </div>
+      </div>
+
+      <div class="cart-footer-btns">
+        <button type="button" class="btn btn-secondary" id="continueShoppingBtn">Continue Shopping</button>
+        <button type="button" class="btn btn-primary" id="proceedCheckoutBtn">Proceed to Checkout →</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       CHECKOUT & ORDER CONFIRMATION MODAL
+  ========================================================= -->
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="checkoutModalTitle">
+    <div class="modal-card checkout-modal-card">
+      <button type="button" class="close-circle-btn modal-close-top" data-close-modal="checkoutModal"
+        aria-label="Close checkout">✕</button>
+
+      <!-- Step 1: Checkout Form & Summary -->
+      <div id="checkoutFormView">
+        <div class="checkout-header">
+          <span class="eyebrow-pill">Demo Boutique Checkout</span>
+          <h2 id="checkoutModalTitle">Complete Your Handmade Order</h2>
+          <p class="muted-text">No real payment is processed—this is a safe interactive studio preview.</p>
+        </div>
+
+        <div class="checkout-layout">
+          <form id="checkoutForm" class="checkout-form" novalidate>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" required placeholder="Ananya Kapoor" />
+              </div>
+              <div class="form-group">
+                <label for="custPhone">Phone Number *</label>
+                <input type="tel" id="custPhone" required placeholder="9876543210" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="custEmail">Email Address *</label>
+              <input type="email" id="custEmail" required placeholder="ananya@example.com" />
+            </div>
+
+            <div class="form-group">
+              <label for="custAddress">Delivery Address *</label>
+              <textarea id="custAddress" rows="2" required placeholder="House/Flat No., Street, Landmark"></textarea>
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label for="custCity">City *</label>
+                <input type="text" id="custCity" required placeholder="Bengaluru" />
+              </div>
+              <div class="form-group">
+                <label for="custState">State *</label>
+                <input type="text" id="custState" required placeholder="Karnataka" />
+              </div>
+              <div class="form-group">
+                <label for="custPin">PIN Code *</label>
+                <input type="text" id="custPin" maxlength="6" required placeholder="560038" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Payment Method (Demo) *</label>
+              <div class="payment-options">
+                <label class="pay-radio-card">
+                  <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                  <span>💵 Cash on Delivery (COD)</span>
+                </label>
+                <label class="pay-radio-card">
+                  <input type="radio" name="paymentMethod" value="Demo UPI" />
+                  <span>📱 Demo UPI Instant</span>
+                </label>
+              </div>
+            </div>
+
+            <p class="form-error" id="checkoutError"></p>
+            <button type="submit" class="btn btn-primary btn-full">Confirm Handmade Order ♡</button>
+          </form>
+
+          <!-- Order Summary Panel -->
+          <div class="checkout-summary-panel">
+            <h3>Order Summary</h3>
+            <div class="checkout-items-list" id="checkoutSummaryItems"></div>
+            <div class="checkout-totals">
+              <div class="total-row"><span>Subtotal</span><span id="chkSubtotal">₹0</span></div>
+              <div class="total-row discount-row hidden" id="chkDiscountRow"><span>Discount</span><span
+                  id="chkDiscount">-₹0</span></div>
+              <div class="total-row"><span>Delivery</span><span id="chkDelivery">₹0</span></div>
+              <div class="total-row grand-total"><span>Total Payable</span><span id="chkFinalTotal">₹0</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Order Success Screen -->
+      <div id="orderSuccessView" class="hidden">
+        <div class="success-screen">
+          <div class="success-bloom">✿</div>
+          <span class="eyebrow-pill">Order Confirmed</span>
+          <h2>Thank You for Supporting Handmade!</h2>
+          <p>Your crafts are being lovingly prepared and wrapped at our studio.</p>
+          <div class="order-receipt-card" id="orderReceiptCard"></div>
+          <button type="button" class="btn btn-primary" id="afterOrderContinueBtn">Continue Shopping ♡</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
